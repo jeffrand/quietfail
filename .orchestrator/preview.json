@@ -1,20 +1,17 @@
 {
-  "auto_generated": true,
-  "kind": "placeholder",
+  "auto_generated": false,
+  "kind": "node",
   "cwd": ".",
   "cmd": [
-    "{sys_python}",
-    "-m",
-    "http.server",
-    "{port}",
-    "--bind",
-    "127.0.0.1",
-    "--directory",
-    ".orchestrator/preview_placeholder"
+    "sh",
+    "-c",
+    "if [ ! -f dist/server/index.js ] || [ ! -f dist/client/index.html ]; then npm run build; fi && exec node --no-warnings dist/server/index.js"
   ],
   "env": {
     "HOST": "127.0.0.1",
-    "PORT": "{port}"
+    "PORT": "{port}",
+    "NODE_ENV": "production"
   },
-  "startup_timeout": 8.0
+  "health_url": "http://127.0.0.1:{port}/api/health",
+  "startup_timeout": 20.0
 }
